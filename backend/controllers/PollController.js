@@ -1,5 +1,6 @@
 import Response from "../models/Response.js";
 import Student from "../models/Student.js";
+import Poll from "../models/Poll.js";
 import {
     createPoll,
     getActivePoll,
@@ -12,6 +13,10 @@ import {
 export async function sendCurrentState(socket) {
     try {
         const active = await getActivePoll();
+        // always send a status update even if there is no active poll
+        const status = await canAskNew();
+        socket.emit("poll-status", { canAskNew: status });
+
         if (!active) return;
 
         const { poll, remaining } = active;

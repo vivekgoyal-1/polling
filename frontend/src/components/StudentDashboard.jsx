@@ -20,8 +20,8 @@ const StudentDashboard = () => {
 
     useEffect(() => {
         socket.on('kicked', () => {
-            localStorage.removeItem("studentName");
-            localStorage.removeItem("userRole"); // optional: clear student identity
+            sessionStorage.removeItem("studentName");
+            sessionStorage.removeItem("userRole"); // clear per-session student identity
             navigate('/kicked');
         });
 
@@ -31,8 +31,8 @@ const StudentDashboard = () => {
     }, []);
 
     useEffect(() => {
-        const storedName = localStorage.getItem("studentName");
-        const storedRole = localStorage.getItem("userRole");
+        const storedName = sessionStorage.getItem("studentName");
+        const storedRole = sessionStorage.getItem("userRole");
 
         if (storedName && storedRole) {
             setName(storedName);
@@ -48,8 +48,9 @@ const StudentDashboard = () => {
         socket.emit("register-student", { name });
 
         socket.once("registration:success", () => {
-            localStorage.setItem("studentName", name);
-            localStorage.setItem("userRole", "student");
+            // persist per-tab so other tabs can register independently
+            sessionStorage.setItem("studentName", name);
+            sessionStorage.setItem("userRole", "student");
             setIsRegistered(true);
 
             socket.emit("request-participants");

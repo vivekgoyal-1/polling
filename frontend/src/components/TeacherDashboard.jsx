@@ -17,6 +17,7 @@ const TeacherDashboard = () => {
     const [results, setResults] = useState(null);
     const [timer, setTimer] = useState(0);
     const [canAskNew, setCanAskNew] = useState(true);
+    const [pollCompleted, setPollCompleted] = useState(false);
 
 
     const handleOptionChange = (index, value) => {
@@ -70,6 +71,7 @@ const TeacherDashboard = () => {
 
         socket.on("poll-results", (data) => {
             setResults(data);
+            setPollCompleted(true);
             clearInterval(interval); 
         });
 
@@ -184,7 +186,7 @@ const TeacherDashboard = () => {
                         onClick={addOptionField}
                         className="mt-4 text-sm border border-primary px-3 py-1 rounded-full text-primary hover:bg-rimary"
                     >
-                        + Add More option
+                        Add option
                     </button>
                 </div>
 
@@ -200,13 +202,13 @@ const TeacherDashboard = () => {
                     </button>
                 </div>
 
-                {results && currentPoll && (
+                {pollCompleted && (
                     <div className="mt-12 flex flex-col items-center">
                         <div className="w-full max-w-xl text-left">
                             <div className="flex justify-between items-center mb-2">
                                 <h2 className="text-lg font-bold text-black">Question</h2>
                                 <span className="text-sm font-semibold text-red-500">
-                                    {timer < 10 ? `0${timer}` : timer}
+                                    Time: {timer < 10 ? `0${timer}` : timer}s
                                 </span>
                             </div>
 
@@ -251,16 +253,10 @@ const TeacherDashboard = () => {
                                 onClick={() => {
                                     setResults(null);
                                     setCurrentPoll(null);
+                                    setPollCompleted(false);
                                 }}
                             >
-                                + Ask a new question
-                            </button>
-
-                            <button
-                                onClick={() => navigate("/poll-history")}
-                                className="bg-purple-300 text-white px-5 py-2 rounded-full font-medium hover:bg-purple-400 transition-all"
-                            >
-                                👁 View Poll history
+                                Ask next question
                             </button>
                         </div>
                     </div>

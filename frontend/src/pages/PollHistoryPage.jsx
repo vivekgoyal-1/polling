@@ -8,7 +8,13 @@ const PollHistoryPage = () => {
     useEffect(() => {
         const fetchHistory = async () => {
             try {
-                const base = import.meta.env.VITE_BACKEND_URI || "http://localhost:5000";
+                // prefer explicit backend url from env, otherwise adjust origin to use port 5000
+                let base = import.meta.env.VITE_BACKEND_URI;
+                if (!base) {
+                    const origin = window.location.origin;
+                    // assume backend on port 5000 if we're running on the dev server
+                    base = origin.replace(/:\d+$/, ":5000");
+                }
                 const res = await axios.get(`${base}/api/polls/history`);
                 setPollHistory(res.data); // Make sure this matches your backend response
             } catch (err) {

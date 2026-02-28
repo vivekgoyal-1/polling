@@ -22,7 +22,7 @@ export async function getActivePoll() {
     if (elapsed < poll.timeLimit) {
         return {
             poll,
-            remaining: Math.max(0, Math.ceil(poll.timeLimit - elapsed)),
+            remaining: Math.max(0, Math.floor(poll.timeLimit - elapsed)),
         };
     }
     return null;

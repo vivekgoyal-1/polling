@@ -34,7 +34,7 @@ const io = new Server(server, {
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => console.log("MongoDB connected successfully"))
-    .catch((err) => console.error("MongoDB error:", err));
+    .catch((err) => console.error("MongoDB connection error:", err));
 
 // Socket.IO logic
 io.on("connection", (socket) => {
@@ -74,7 +74,7 @@ setInterval(async () => {
 
 // Basic test route
 app.get("/", (req, res) => {
-    res.send("Polling server is running!");
+    res.send("Polling server is running.");
 });
 
 // REST endpoints are handled by controller to keep index clean

@@ -9,8 +9,8 @@ const ChatSidebar = () => {
     const [messages, setMessages] = useState([]);
     const [input, setInput] = useState('');
     const [participants, setParticipants] = useState([]);
-    const [role, setRole] = useState(localStorage.getItem("userRole") || "student");
-    const name = localStorage.getItem("studentName") || "Teacher";
+    const [role, setRole] = useState(sessionStorage.getItem("userRole") || localStorage.getItem("userRole") || "student");
+    const name = sessionStorage.getItem("studentName") || localStorage.getItem("studentName") || "Anonymous";
     const messagesEndRef = useRef(null);
 
     useEffect(() => {

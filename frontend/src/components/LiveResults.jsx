@@ -82,7 +82,7 @@ const LiveResults = () => {
                     <div className="flex justify-between mb-4">
                         <h2 className="text-xl font-bold">Live Poll Results</h2>
                         <span className="text-sm text-red-500 font-semibold">
-                            {timer < 10 ? `0${timer}` : timer}s
+                            Time remaining: {timer < 10 ? `0${timer}` : timer}s
                         </span>
                     </div>
 
@@ -119,19 +119,19 @@ const LiveResults = () => {
                     </div>
 
                     <div className="mt-6 flex justify-center gap-4">
-                        {canAskNew && (
+                        {(canAskNew || timer === 0) && (
                             <button
                                 onClick={() => navigate("/teacher")}
                                 className="bg-primary text-white px-5 py-2 rounded-full font-medium hover:bg-primary/80"
                             >
-                                + Ask a new question
+                                Ask next question
                             </button>
                         )}
                         <button
                             onClick={() => navigate("/poll-history")}
                             className="bg-purple-400 text-white px-5 py-2 rounded-full font-medium hover:bg-purple-500"
                         >
-                            👁 View Poll History
+                            View poll history
                         </button>
                     </div>
                 </div>

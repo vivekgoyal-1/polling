@@ -23,7 +23,7 @@ const App = () => {
 
 export default App;
 
-// 👇 Redesigned Home Component (Figma Style)
+// Redesigned Home Component (Figma Style)
 const Home = () => {
   const navigate = useNavigate();
   const [selectedRole, setSelectedRole] = useState("");

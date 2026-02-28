@@ -20,7 +20,7 @@ const PollQuestion = ({
                 <div className="flex justify-between items-center mb-2">
                     <h2 className="text-lg font-bold text-black">Question</h2>
                     <span className="text-sm font-semibold text-red-500">
-                        {timer < 10 ? `0${timer}` : timer}
+                        Time remaining: {timer < 10 ? `0${timer}` : timer}
                     </span>
                 </div>
 
