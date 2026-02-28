@@ -10,13 +10,9 @@ const PollHistoryPage = () => {
             try {
                 // prefer explicit backend url from env, otherwise adjust origin to use port 5000
                 let base = import.meta.env.VITE_BACKEND_URI;
-                if (!base) {
-                    const origin = window.location.origin;
-                    // assume backend on port 5000 if we're running on the dev server
-                    base = origin.replace(/:\d+$/, ":5000");
-                }
+                console.log(base)
                 const res = await axios.get(`${base}/api/polls/history`);
-                setPollHistory(res.data); // Make sure this matches your backend response
+                setPollHistory(res.data); 
             } catch (err) {
                 console.error("Failed to fetch poll history", err);
                 alert("Unable to load poll history. Please try again later.");
